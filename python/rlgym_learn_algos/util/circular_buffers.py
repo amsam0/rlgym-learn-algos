@@ -1,3 +1,5 @@
+from platform import processor
+
 import numpy as np
 import torch
 
@@ -27,7 +29,7 @@ class TensorCircularBuffer:
                 (2 * self.capacity, *tuple(t.shape[1:])),
                 dtype=t.dtype,
                 device=self.device,
-                pin_memory=self.pin_memory and self.device.type == "cpu",
+                pin_memory=self.pin_memory and self.device.type == "cpu" and "i386" not in processor(),
             )
         n = len(t)
 
