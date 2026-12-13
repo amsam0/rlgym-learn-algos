@@ -610,20 +610,20 @@ class PPOAgentController(
 
         # TODO: does this actually work? I'm not sure the file structure I'm using actually works with this assumption
         # Prune old checkpoints
-        existing_checkpoints = [
-            int(arg) for arg in os.listdir(self.checkpoints_save_folder)
-        ]
-        if (
-            len(existing_checkpoints)
-            > self.config.subcontroller_config.n_checkpoints_to_keep
-        ):
-            existing_checkpoints.sort()
-            for checkpoint_name in existing_checkpoints[
-                : -self.config.subcontroller_config.n_checkpoints_to_keep
-            ]:
-                shutil.rmtree(
-                    os.path.join(self.checkpoints_save_folder, str(checkpoint_name))
-                )
+        # existing_checkpoints = [
+        #     int(arg) for arg in os.listdir(self.checkpoints_save_folder)
+        # ]
+        # if (
+        #     len(existing_checkpoints)
+        #     > self.config.subcontroller_config.n_checkpoints_to_keep
+        # ):
+        #     existing_checkpoints.sort()
+        #     for checkpoint_name in existing_checkpoints[
+        #         : -self.config.subcontroller_config.n_checkpoints_to_keep
+        #     ]:
+        #         shutil.rmtree(
+        #             os.path.join(self.checkpoints_save_folder, str(checkpoint_name))
+        #         )
 
     @torch.no_grad
     @override
